@@ -115,7 +115,7 @@ async function adv(app,id){
   const ids=rv.map(r=>r.id),{data:hl=[]}=ids.length?await sb.from('helpful').select('*').in('review_id',ids):{data:[]};
   const n=rv.length,avg=n?rv.reduce((s,r)=>s+r.rating,0)/n:0,mine=me&&rv.find(r=>r.user_id===me.id);
   const {data:lk=[]}=await sb.from('ad_likes').select('user_id').eq('ad_id',id);
-  let seen=0;try{if(a.status==='approved'&&!sessionStorage.getItem('v'+id)){sessionStorage.setItem('v'+id,'1');sb.rpc('add_view',{p_ad:id});seen=1}}catch(e){}
+  let seen=0;try{if(a.status==='approved'&&!sessionStorage.getItem('v'+id)){sessionStorage.setItem('v'+id,'1');sb.rpc('add_view',{p_ad:id}).then(()=>{},()=>{});seen=1}}catch(e){}
   const c=h('div','card');
   kids(c,link('#/','← All ads'),h('div','mute',a.brand),h('h2',null,a.title),h('div','mute',[a.product,a.category,a.ambassador&&'Brand Ambassador: '+a.ambassador].filter(Boolean).join(' · ')));
   if(a.status!=='approved')c.appendChild(h('p','chip','Status: '+a.status));
