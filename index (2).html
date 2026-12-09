@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ad Review – rate the ads everyone is talking about</title>
+<meta name="description" content="Discover ads, rate them, share honest reviews and earn AdCoins.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap">
+<style>
+:root{--ink:#1a1033;--mute:#6b6385;--line:#e6dff7;--v:#6d28d9;--vs:#f0e9ff;--g:#16a34a;--star:#f5a300;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:400 16px/1.55 Sora,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(60% 40% at 0 0,#c9b8ff,transparent 60%),radial-gradient(50% 40% at 100% 10%,#ffb3d4,transparent 60%),radial-gradient(60% 50% at 50% 100%,#ffd9a0,transparent 60%),#f1ebff;background-attachment:fixed}
+header{background:rgba(255,255,255,.5);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.7)}
+.w{max-width:820px;margin:0 auto;padding:14px 16px}
+.logo{font-weight:800;font-size:1.7rem;margin:0;background:linear-gradient(90deg,#6d28d9,#ff3d81);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+nav a,nav button{text-decoration:none;color:var(--mute);font:600 .95rem Sora,sans-serif;padding:6px 12px;border-radius:99px;border:0;background:none;cursor:pointer}
+nav a.on{background:linear-gradient(135deg,#6d28d9,#ff3d81);color:#fff}
+nav .sp{margin-left:auto}
+h2{font-size:1.4rem;letter-spacing:-.02em;margin:18px 0 10px}h3{margin:0 0 4px;font-size:1.15rem}
+.card{background:rgba(255,255,255,.6);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.8);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 10px 40px rgba(88,40,180,.12)}
+a.card{display:block;color:inherit;text-decoration:none;transition:transform .2s}a.card:hover{transform:translateY(-3px)}
+.mute{color:var(--mute);font-size:.9rem}
+label{display:block;font-weight:600;font-size:.88rem;margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:rgba(255,255,255,.75);border:1px solid rgba(109,40,217,.2);border-radius:12px;padding:9px 12px}
+textarea{min-height:80px;resize:vertical}
+:focus-visible{outline:3px solid var(--v);outline-offset:2px}
+button,.btn{font:600 1rem Sora,sans-serif;cursor:pointer;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.75);color:var(--ink);padding:8px 16px;text-decoration:none;display:inline-block}
+.pri{background:linear-gradient(135deg,#6d28d9,#ff3d81)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 8px 22px rgba(255,61,129,.35)}
+.done{background:#e7f7ec!important;border-color:var(--g)!important;color:var(--g)!important;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 160px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sc{text-align:right;white-space:nowrap}.sc b{font-size:1.6rem;line-height:1}.st{color:var(--star);letter-spacing:2px}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:.82rem;margin:0 6px 6px 0;background:rgba(255,255,255,.7);color:var(--ink);cursor:default}
+button.chip{cursor:pointer;font:400 .82rem Sora,sans-serif}.chip.on{background:linear-gradient(135deg,#6d28d9,#ff3d81);color:#fff;border-color:transparent}
+.pick button{border:0;background:none;box-shadow:none;font-size:1.8rem;line-height:1;padding:0 3px;color:#c3cde4}.pick button.on{color:var(--star)}
+.rev,.tx{border-top:1px solid rgba(109,40,217,.12);padding:12px 0}.tx{display:flex;justify-content:space-between;gap:10px}.tx b{color:var(--g)}
+.hero{border-radius:28px;padding:34px 24px;color:#fff;margin:8px 0 14px;box-shadow:0 24px 60px rgba(255,61,129,.35);background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.35),transparent 40%),linear-gradient(135deg,#4c1d95,#6d28d9 30%,#ff3d81 75%,#ff9f43)}
+.hero h1{margin:0 0 8px;font-size:clamp(1.9rem,8vw,3.2rem);line-height:1.08;letter-spacing:-.03em}.hero p{margin:0;max-width:46ch}
+.pill{display:inline-block;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:4px 13px;font-size:.84rem;margin:12px 6px 0 0}
+.av{width:44px;height:44px;border-radius:14px;color:#fff;font-weight:800;display:grid;place-items:center;flex:none}
+.bar2{height:10px;border-radius:99px;background:var(--vs);overflow:hidden;margin:6px 0 14px}.bar2 div{height:100%;background:linear-gradient(90deg,#6d28d9,#ff3d81)}
+.hs{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px}.hs a.card{min-width:270px;flex:0 0 78%;max-width:320px;margin:0}
+iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px;margin-top:10px}
+a{color:var(--v)}footer{text-align:center;padding:24px 16px;color:var(--mute);font-size:.85rem}#note{min-height:1.4em}
+</style>
+</head>
+<body>
+<header><div class="w"><p class="logo">⭐ Ad Review</p>
+<nav><a href="#/" data-v="">Discover</a><a href="#/submit" data-v="submit">Submit an ad</a><a href="#/me" data-v="me">Profile</a><a href="#/top" data-v="top">Leaderboard</a><a href="#/admin" data-v="admin" id="adm" hidden>Admin</a><button class="sp" id="lg">Sign in</button></nav></div></header>
+<main class="w"><div id="app"></div><p class="mute" id="note" role="status"></p></main>
+<footer><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms</a><br>Ads belong to their brands. Ad Review only links to or embeds the original ads.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.79.0/dist/umd/supabase.min.js"></script>
+<script>
+// ====== 1. Put your own Supabase values here (Project Settings > API). The anon key is meant to be public. ======
+const CFG={url:'https://jhkmshangpmgnwgsjpyg.supabase.co',key:'sb_publishable_Jx5z1TojaAjsQBFa26O_kw_DZjmLnxW'};
+// =================================================================================================================
+const sb=supabase.createClient(CFG.url,CFG.key,{auth:{flowType:'pkce'}});
+const $=i=>document.getElementById(i);
+const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const kids=(p,...k)=>{k.forEach(x=>x&&p.appendChild(x));return p};
+const btn=(t,c,f)=>{const b=h('button',c,t);b.type='button';b.onclick=f;return b};
+const note=t=>{$('note').textContent=t||''};
+const CATS=['Food & drink','Sports wear','Tech','Fashion','Auto','Finance','Entertainment','Other'];
+const TAGS=['😂 Funny','😍 Love','🥹 Emotional','😴 Boring','👎 Very bad / not effective','🫥 Forgettable','💸 Not worth the ad spend','😐 No impact'];
+const stars=n=>'★'.repeat(Math.round(n))+'☆'.repeat(5-Math.round(n));
+const ytId=u=>(/^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/.exec(u||'')||[])[1];
+const hue=s=>{let n=0;for(const c of s||'')n=(n*31+c.charCodeAt(0))%360;return `linear-gradient(135deg,hsl(${n} 80% 55%),hsl(${(n+50)%360} 85% 60%))`};
+let me=null,prof=null;
+
+function link(href,text){const a=h('a',null,text);a.href=href;return a}
+function banner(t,sub,chips){const b=h('section','hero');kids(b,h('h1',null,t),h('p',null,sub));const w=h('div');(chips||[]).forEach(x=>w.appendChild(h('span','pill',x)));b.appendChild(w);return b}
+function player(a){
+  const w=h('div'),y=ytId(a.video_url);
+  if(y)w.appendChild(btn('▶ Play ad','pri',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+y+'?autoplay=1';f.title='Ad video';f.allow='autoplay; encrypted-media; fullscreen';f.allowFullscreen=true;w.textContent='';w.appendChild(f)}));
+  if(a.video_url&&/^https:\/\//.test(a.video_url)){const l=link(a.video_url,'Open the original ad');l.target='_blank';l.rel='noopener noreferrer';const p=h('p');p.appendChild(l);w.appendChild(p)}
+  return w}
+function adCard(a){
+  const c=h('a','card'),t=h('div','top'),av=h('div','av',(a.brand||'?')[0].toUpperCase()),l=h('div'),r=h('div','sc');
+  c.href='#/ad/'+a.id;av.style.background=hue(a.brand);l.style.flex='1';
+  kids(l,h('div','mute',a.brand),h('h3',null,a.title),h('div','mute',[a.product,a.category,a.ambassador&&'Ambassador: '+a.ambassador].filter(Boolean).join(' · ')));
+  l.appendChild(h('div','mute','👁 '+(a.views||0)+' · 👍 '+(a.likes||0)+' · 💬 '+(a.reviews_count||0)));
+  kids(r,h('b',null,a.n?a.avg.toFixed(1):'–'),h('div','st',a.n?stars(a.avg):'☆☆☆☆☆'),h('div','mute',a.n+(a.n===1?' rating':' ratings')));
+  kids(t,av,l,r);return kids(c,t)}
+
+async function home(app){
+  const {data}=await sb.from('ads_with_stats').select('*').order('created_at',{ascending:false});
+  let q='',cat='',sort='new';const ads=data||[];
+  app.appendChild(banner('Every ad deserves a verdict.','Watch the ads everyone is talking about, rate them, react, and earn AdCoins for your honest opinion.',['🪙 Earn AdCoins','⭐ Rate & review','🏆 Climb the leaderboard']));
+  const bar=h('div','row'),qi=h('input'),cs=h('select'),ss=h('select'),res=h('div');
+  qi.placeholder='Search brand, ad, product, ambassador or keyword';qi.setAttribute('aria-label','Search');
+  cs.setAttribute('aria-label','Category');cs.innerHTML='';[['','All categories'],...CATS.map(c=>[c,c])].forEach(([v,t])=>{const o=h('option',null,t);o.value=v;cs.appendChild(o)});
+  ss.setAttribute('aria-label','Sort');[['new','Newest'],['top','Top rated'],['most','Most rated']].forEach(([v,t])=>{const o=h('option',null,t);o.value=v;ss.appendChild(o)});
+  const fill=()=>{res.textContent='';const k=q.trim().toLowerCase();
+    const rows=ads.filter(a=>(!cat||a.category===cat)&&(!k||[a.brand,a.title,a.product,a.ambassador,a.keywords,a.description].join(' ').toLowerCase().includes(k)));
+    rows.sort((x,y)=>sort==='top'?y.avg-x.avg:sort==='most'?y.n-x.n:0);
+    if(!rows.length)res.appendChild(h('p','mute',ads.length?'No ads match your search.':'No ads yet. Submit the first one.'));
+    rows.forEach(a=>res.appendChild(adCard(a)))};
+  qi.oninput=()=>{q=qi.value;fill();sync()};cs.onchange=()=>{cat=cs.value;fill();sync()};ss.onchange=()=>{sort=ss.value;fill()};
+  kids(bar,qi,cs,ss);
+  const ex=h('div'),wk=Date.now()-6048e5,mo=Date.now()-2592e6,sync=()=>{ex.hidden=!!(q||cat)};
+  const row=(t,l)=>{if(!l.length)return;ex.appendChild(h('h2',null,t));const r=h('div','hs');l.forEach(a=>r.appendChild(adCard(a)));ex.appendChild(r)};
+  row('🌟 Ad of the Week',ads.filter(a=>new Date(a.created_at)>wk&&a.n>=2).sort((x,y)=>y.avg-x.avg||y.n-x.n).slice(0,1));
+  row('🔥 Trending',ads.filter(a=>new Date(a.created_at)>mo).map(a=>[a,(a.likes||0)+a.n+(a.reviews_count||0)]).filter(x=>x[1]).sort((x,y)=>y[1]-x[1]).slice(0,6).map(x=>x[0]));
+  row('🆕 Recently added',ads.slice(0,6));
+  const bm={};ads.forEach(a=>{if(a.n){const b=bm[a.brand]||(bm[a.brand]={n:0,t:0});b.n+=a.n;b.t+=a.avg*a.n}});
+  const bs=Object.keys(bm).sort((x,y)=>bm[y].t/bm[y].n-bm[x].t/bm[x].n).slice(0,8);
+  if(bs.length){ex.appendChild(h('h2',null,'🏆 Top brands'));const bw=h('div');bs.forEach(b=>bw.appendChild(btn(b+' ★'+(bm[b].t/bm[b].n).toFixed(1),'chip',()=>{qi.value=b;q=b;fill();sync()})));ex.appendChild(bw)}
+  kids(app,bar,ex,h('h2',null,'Discover ads'),res);fill();sync()}
+
+async function adv(app,id){
+  const {data:a}=await sb.from('ads').select('*').eq('id',id).maybeSingle();
+  if(!a){app.appendChild(h('p','mute','Ad not found.'));return}
+  const {data:rv=[]}=await sb.from('reviews').select('*,profiles(display_name)').eq('ad_id',id).order('created_at',{ascending:false});
+  const ids=rv.map(r=>r.id),{data:hl=[]}=ids.length?await sb.from('helpful').select('*').in('review_id',ids):{data:[]};
+  const n=rv.length,avg=n?rv.reduce((s,r)=>s+r.rating,0)/n:0,mine=me&&rv.find(r=>r.user_id===me.id);
+  const {data:lk=[]}=await sb.from('ad_likes').select('user_id').eq('ad_id',id);
+  let seen=0;try{if(a.status==='approved'&&!sessionStorage.getItem('v'+id)){sessionStorage.setItem('v'+id,'1');sb.rpc('add_view',{p_ad:id});seen=1}}catch(e){}
+  const c=h('div','card');
+  kids(c,link('#/','← All ads'),h('div','mute',a.brand),h('h2',null,a.title),h('div','mute',[a.product,a.category,a.ambassador&&'Brand Ambassador: '+a.ambassador].filter(Boolean).join(' · ')));
+  if(a.status!=='approved')c.appendChild(h('p','chip','Status: '+a.status));
+  if(a.description)c.appendChild(h('p',null,a.description));
+  c.appendChild(player(a));
+  const st=h('div'),liked=me&&lk.some(x=>x.user_id===me.id);st.style.cssText='display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px';
+  const lb=btn('👍 '+lk.length+(liked?' · Liked':' · Like'),liked?'chip on':'chip',async()=>{if(!me){location.hash='#/login';return}const q=liked?sb.from('ad_likes').delete().eq('ad_id',id).eq('user_id',me.id):sb.from('ad_likes').insert({ad_id:id,user_id:me.id});const {error}=await q;error?note('Could not save.'):route()});
+  const sh=btn('🔗 Share','chip',async()=>{try{if(navigator.share)await navigator.share({title:a.title,url:location.href});else{await navigator.clipboard.writeText(location.href);note('Link copied.')}}catch(e){}});
+  kids(st,lb,h('span','chip','👁 '+((a.views||0)+seen)+' views'),h('span','chip','⭐ '+(n?avg.toFixed(1):'–')+' ('+n+' ratings)'),h('span','chip','💬 '+rv.filter(r=>r.body).length+' reviews'),h('span','chip','🙌 '+hl.length+' helpful votes'),sh);c.appendChild(st);
+  const yv=ytId(a.video_url);
+  if(yv){const yb=h('div','mute');yb.style.marginTop='8px';c.appendChild(yb);
+    sb.functions.invoke('youtube-stats',{body:{id:yv}}).then(({data})=>{if(data&&data.views!=null){const f=x=>x==null?'hidden':x.toLocaleString();yb.textContent='▶ On YouTube: '+f(data.views)+' views · '+f(data.likes)+' likes · '+f(data.comments)+' comments'}}).catch(()=>{})}
+  const cnt={};rv.forEach(r=>(r.tags||[]).forEach(t=>cnt[t]=(cnt[t]||0)+1));
+  const rx=h('div');rx.style.marginTop='10px';Object.keys(cnt).forEach(t=>rx.appendChild(h('span','chip',t+' '+cnt[t])));c.appendChild(rx);
+  if(n){c.appendChild(h('p',null,avg.toFixed(1)+' ★ from '+n+(n===1?' rating':' ratings')));
+    for(let k=5;k>=1;k--){const m=rv.filter(r=>r.rating===k).length,row=h('div'),tr=h('div','bar2'),fl=h('div');row.style.cssText='display:flex;align-items:center;gap:8px;font-size:.85rem';tr.style.cssText='flex:1;margin:4px 0';fl.style.width=Math.round(m/n*100)+'%';tr.appendChild(fl);kids(row,h('span',null,k+'★'),tr,h('span','mute',String(m)));c.appendChild(row)}}
+  app.appendChild(c);
+  const box=h('div','card');box.appendChild(h('h3',null,'Your rating'));
+  if(a.status!=='approved'){box.appendChild(h('p','mute','Rating opens once this ad is approved.'))}
+  else if(!me){box.appendChild(h('p',null,'Sign in to rate this ad and earn AdCoins.'));box.appendChild(link('#/login','Sign in'))}
+  else if(mine){const d=h('button','done','✓ Already Rated');d.disabled=true;kids(box,d,h('p','mute','You gave this ad '+stars(mine.rating)))}
+  else{
+    let rt=0,tg=[],ph=null;const pk=h('div','pick'),tgs=h('div'),ta=h('textarea'),fi=h('input');fi.type='file';fi.accept='image/jpeg,image/png,image/webp';fi.setAttribute('aria-label','Review photo');fi.onchange=()=>{const f=fi.files[0];if(f&&f.size>3e6){note('Photo must be under 3 MB.');fi.value='';ph=null;return}ph=f||null};
+    const draw=()=>{pk.textContent='';for(let i=1;i<=5;i++){const b=btn('★',i<=rt?'on':'',()=>{rt=i;draw()});b.setAttribute('aria-label',i+' stars');pk.appendChild(b)}
+      tgs.textContent='';TAGS.forEach(t=>tgs.appendChild(btn(t,'chip'+(tg.includes(t)?' on':''),()=>{tg=tg.includes(t)?tg.filter(x=>x!==t):[...tg,t];draw()})))};
+    ta.maxLength=600;ta.placeholder='Write a review (optional)';ta.setAttribute('aria-label','Review');draw();
+    const go=btn('⭐ Rate this ad','pri',async()=>{
+      if(!rt){note('Pick a star rating first.');return}
+      go.disabled=true;note('Saving…');
+      let pp=null;
+      if(ph){pp=me.id+'/'+id+'-'+Date.now()+'.'+(ph.type.split('/')[1]||'jpg');const u=await sb.storage.from('review-photos').upload(pp,ph,{contentType:ph.type});if(u.error){go.disabled=false;note('Photo upload failed. Try again or post without a photo.');return}}
+      const {error}=await sb.from('reviews').insert({ad_id:id,user_id:me.id,rating:rt,tags:tg,body:ta.value.trim()||null,photo_path:pp});
+      if(error){go.disabled=false;note(error.code==='23505'?'You already rated this ad.':'Could not save. Please try again.')}else{note('Thanks! Your rating is saved.');route()}});
+    kids(box,pk,tgs,ta,h('label',null,'Photo or screenshot (optional)'),fi,h('p'),go,h('p','mute','Earn +5 AdCoins for rating, +10 for a written review and +5 for your first photo.'))}
+  app.appendChild(box);
+  app.appendChild(h('h2',null,'Community reviews'));
+  const shown=rv.filter(r=>r.body||r.photo_path),rc=h('div','card');
+  if(!shown.length)app.appendChild(h('p','mute','No written reviews yet.'));
+  shown.forEach(r=>{
+    const e=h('div','rev'),hd=h('div');kids(hd,h('b',null,r.profiles?.display_name||'Reviewer'),h('span','st','  '+stars(r.rating)));
+    kids(e,hd,h('div','mute','on '+a.brand+' – '+a.title));(r.tags||[]).forEach(t=>e.appendChild(h('span','chip',t)));if(r.body)e.appendChild(h('p',null,r.body));if(r.photo_path){const im=h('img');im.src=sb.storage.from('review-photos').getPublicUrl(r.photo_path).data.publicUrl;im.alt='Review photo';im.loading='lazy';im.style.cssText='max-width:100%;border-radius:12px;margin-top:8px';e.appendChild(im)}
+    const k=hl.filter(x=>x.review_id===r.id).length,my=me&&hl.some(x=>x.review_id===r.id&&x.user_id===me.id);
+    if(me&&r.user_id!==me.id){
+      e.appendChild(btn('👍 Helpful ('+k+')',my?'pri':'',async()=>{const q=my?sb.from('helpful').delete().eq('review_id',r.id).eq('user_id',me.id):sb.from('helpful').insert({review_id:r.id,user_id:me.id});const {error}=await q;error?note('Could not save.'):route()}));
+      const rb=btn('Report','',async()=>{const {error}=await sb.from('reports').insert({review_id:r.id,user_id:me.id});note(error&&error.code!=='23505'?'Could not report.':'Reported. Thank you.')});rb.style.marginLeft='6px';e.appendChild(rb)}
+    else e.appendChild(h('span','mute','👍 '+k+' Helpful'));
+    rc.appendChild(e)});
+  if(shown.length)app.appendChild(rc)}
+
+function submitPage(app){
+  app.appendChild(banner('Got an ad worth talking about?','Share an ad with the community. Once an admin approves it, it goes live and you earn AdCoins.',['🪙 +10 AdCoins when approved','⚡ Takes one minute','🛡️ Checked by an admin']));
+  if(!me){app.appendChild(h('p',null,'Please sign in to submit an ad. '));app.appendChild(link('#/login','Sign in'));return}
+  const c=h('div','card'),f={category:'Other'};
+  const fld=(l,k,mx,area)=>{const d=h('div'),i=area?h('textarea'):h('input');i.maxLength=mx;i.oninput=()=>{f[k]=i.value};i.setAttribute('aria-label',l);return kids(d,h('label',null,l),i)};
+  const cs=h('select');CATS.forEach(x=>{const o=h('option',null,x);o.value=x;cs.appendChild(o)});cs.value='Other';cs.onchange=()=>{f.category=cs.value};cs.setAttribute('aria-label','Category');
+  const r1=h('div','row'),r2=h('div','row');
+  kids(r1,fld('Brand *','brand',60),fld('Ad title *','title',80));kids(r2,fld('Product','product',60),fld('Brand Ambassador','ambassador',60));
+  kids(c,h('h2',null,'Ad details'),r1,r2,kids(h('div'),h('label',null,'Category'),cs),fld('Description','description',400,true),fld('Keywords (comma separated)','keywords',120),fld('Link to the original ad (YouTube or the brand’s own page)','video_url',300),
+    h('p','mute','Please only link to the original ad. Do not upload or re-post videos you do not own.'));
+  const go=btn(prof&&prof.is_admin?'Publish ad':'Submit for approval','pri',async()=>{
+    if(!(f.brand||'').trim()||!(f.title||'').trim()){note('Brand and ad title are required.');return}
+    if(f.video_url&&!/^https:\/\//.test(f.video_url.trim())){note('The link must start with https://');return}
+    go.disabled=true;note('Saving…');
+    const o={submitted_by:me.id,status:prof&&prof.is_admin?'approved':'pending'};
+    ['brand','title','product','ambassador','description','keywords','video_url'].forEach(k=>{o[k]=(f[k]||'').trim()||null});o.category=f.category;
+    const {error}=await sb.from('ads').insert(o);
+    if(error){go.disabled=false;note(error.code==='23505'?'This ad is already listed or waiting for approval.':'Could not save. Please try again.')}
+    else{note(o.status==='approved'?'Published.':'Thanks! Sent for approval.');setTimeout(()=>{location.hash='#/me'},900)}});
+  kids(c,h('p'),go);app.appendChild(c)}
+
+async function meP(app){
+  if(!me){app.appendChild(h('p',null,'Sign in to see your profile. '));app.appendChild(link('#/login','Sign in'));return}
+  const [{data:tx=[]},{data:subs=[]},{data:mr=[]},{count:hv=0},{data:ms=[]}]=await Promise.all([
+    sb.from('adcoin_transactions').select('*,ads(id,brand,title)').eq('user_id',me.id).order('created_at',{ascending:false}),
+    sb.from('ads').select('*').eq('submitted_by',me.id).order('created_at',{ascending:false}),
+    sb.from('reviews').select('id,body,photo_path').eq('user_id',me.id),
+    sb.from('helpful').select('review_id,reviews!inner(user_id)',{count:'exact',head:true}).eq('reviews.user_id',me.id),
+    sb.from('ads_with_stats').select('id,n,avg').eq('submitted_by',me.id)]);
+  const count=mr.length,wr=mr.filter(r=>r.body).length,ph=mr.filter(r=>r.photo_path).length,fav=ms.filter(a=>a.n>=5&&a.avg>=4).length,ap=tx.filter(t=>t.reference_type==='ad_approved').length;
+  const cn=tx.reduce((s,t)=>s+t.amount,0),lv=[[0,'Rookie'],[50,'Rising Critic'],[150,'Ad Pro'],[400,'Ad Legend']];let li=0;lv.forEach((x,i)=>{if(cn>=x[0])li=i});
+  app.appendChild(banner('🪙 '+cn+' AdCoins',(prof?.display_name||'')+' · Level: '+lv[li][1]+(lv[li+1]?' · '+(lv[li+1][0]-cn)+' more to reach '+lv[li+1][1]:' · Top level'),['⭐ '+count+' ads rated','🧾 '+tx.length+' transactions']));
+  const c=h('div','card');
+  if(lv[li+1]){const pb=h('div','bar2'),pf=h('div');pf.style.width=Math.min(100,Math.round((cn-lv[li][0])/(lv[li+1][0]-lv[li][0])*100))+'%';pb.appendChild(pf);c.appendChild(pb)}
+  c.appendChild(h('h2',null,'Badges'));
+  const bd=[['First Rating',count>=1,'rate 1 ad'],['Active Critic',count>=5,'rate 5 ads'],['Ad Expert',count>=10,'rate 10 ads'],['Review Master',wr>=5,'write 5 reviews'],['Photo Contributor',ph>=1,'add a photo to a review'],['Ad Hunter',ap>=1,'get an ad you submitted approved'],['Top Reviewer',wr>=3&&hv>=10,'write 3 reviews and get 10 Helpful votes from others ('+hv+' so far)'],['Community Favourite',fav>=1,'submit an ad with 5 or more ratings averaging 4.0 or higher']];
+  bd.forEach(b=>c.appendChild(h('span','chip'+(b[1]?' on':''),(b[1]?'✓ ':'')+b[0])));
+  const ul=h('ul','mute');bd.forEach(b=>ul.appendChild(h('li',null,b[0]+': '+b[2])));c.appendChild(ul);
+  const nm=h('input');nm.value=prof?.display_name||'';nm.maxLength=30;nm.setAttribute('aria-label','Display name');
+  kids(c,h('label',null,'Display name (shown on reviews and the leaderboard)'),nm,h('p'),btn('Save name','',async()=>{const v=nm.value.trim();if(!v){note('Enter a name.');return}const {error}=await sb.from('profiles').update({display_name:v}).eq('id',me.id);if(error)note('Could not save.');else{prof.display_name=v;note('Saved.')}}));
+  app.appendChild(c);
+  app.appendChild(h('h2',null,'🪙 AdCoin history'));const l=h('div','card');
+  if(!tx.length)l.appendChild(h('p','mute','No AdCoins yet. Rate an ad to start.'));
+  tx.forEach(t=>{const r=h('div','tx'),d=h('div');kids(d,t.ads?link('#/ad/'+t.ads.id,t.ads.brand+' – '+t.ads.title):h('span',null,'Earlier activity'),h('div','mute',t.reason+' · '+new Date(t.created_at).toLocaleString()));kids(r,d,h('b',null,'+'+t.amount));l.appendChild(r)});
+  l.appendChild(h('p','mute','Total: '+cn+' AdCoins from '+tx.length+' transactions'));app.appendChild(l);
+  if(subs.length){app.appendChild(h('h2',null,'Your submissions'));const s=h('div','card');subs.forEach(a=>{const r=h('div','tx'),d=h('div');kids(d,link('#/ad/'+a.id,a.brand+' – '+a.title),h('div','mute',a.admin_note?'Admin note: '+a.admin_note:''));const st=h('span','chip',a.status);kids(r,d,st);s.appendChild(r)});app.appendChild(s)}}
+
+async function top(app){
+  app.appendChild(banner('Leaderboard','The top contributors ranked by AdCoins.',['🥇 Rate ads','✍️ Write reviews']));
+  const {data=[]}=await sb.from('leaderboard').select('*');const c=h('div','card');
+  if(!data.length)c.appendChild(h('p','mute','No one has earned AdCoins yet.'));
+  data.forEach((u,i)=>{const r=h('div','tx');kids(r,h('span',null,(['🥇','🥈','🥉'][i]||(i+1)+'.')+' '+u.display_name+(me&&u.id===me.id?' (you)':'')),h('b',null,u.coins+' AdCoins'));c.appendChild(r)});app.appendChild(c)}
+
+async function admin(app){
+  if(!(prof&&prof.is_admin)){app.appendChild(h('p','mute','Admins only.'));return}
+  const [{data:rp=[]},{data:pd=[]}]=await Promise.all([sb.from('reports').select('review_id,reviews(id,body)'),sb.from('ads').select('*').eq('status','pending').order('created_at')]);
+  app.appendChild(h('h2',null,'Reported reviews'));
+  const byR={};rp.forEach(x=>{(byR[x.review_id]=byR[x.review_id]||{r:x.reviews,n:0}).n++});
+  if(!Object.keys(byR).length)app.appendChild(h('p','mute','No reports.'));
+  Object.entries(byR).forEach(([id,o])=>{const c=h('div','card');kids(c,h('h3',null,'Reported '+o.n+' time(s)'),h('p',null,o.r?.body||'(no text)'),
+    btn('Remove review','pri',async()=>{await sb.from('reviews').delete().eq('id',id);route()}),document.createTextNode(' '),
+    btn('Dismiss','',async()=>{await sb.from('reports').delete().eq('review_id',id);route()}));app.appendChild(c)});
+  app.appendChild(h('h2',null,'Pending submissions'));
+  if(!pd.length)app.appendChild(h('p','mute','Nothing waiting for review.'));
+  pd.forEach(a=>{const c=h('div','card'),nt=h('input');nt.placeholder='Admin note (optional)';nt.setAttribute('aria-label','Admin note');nt.style.margin='10px 0';
+    const set=async s=>{const {error}=await sb.from('ads').update({status:s,admin_note:nt.value.trim()||null}).eq('id',a.id);error?note('Could not save.'):route()};
+    kids(c,h('div','mute',a.brand),h('h3',null,a.title),h('div','mute',[a.product,a.category,a.ambassador&&'Ambassador: '+a.ambassador,a.keywords].filter(Boolean).join(' · ')),a.description&&h('p',null,a.description),player(a),nt,btn('Approve','pri',()=>set('approved')),document.createTextNode(' '),btn('Reject','',()=>set('rejected')));app.appendChild(c)})}
+
+function login(app){
+  const c=h('div','card'),em=h('input');em.type='email';em.placeholder='you@gmail.com, you@yahoo.com or any email';em.setAttribute('aria-label','Email');
+  kids(c,h('h2',null,'Sign in or create an account'),h('p','mute','We email you a secure sign-in link. No password needed. By continuing you agree to our Terms and Privacy Policy.'),em,h('p'),
+    btn('Email me a sign-in link','pri',async()=>{const v=em.value.trim();if(!/^\S+@\S+\.\S+$/.test(v)){note('Enter a valid email.');return}note('Sending…');
+      const {error}=await sb.auth.signInWithOtp({email:v,options:{emailRedirectTo:location.origin}});note(error?'Could not send the link. Please try again.':'Check your email for the sign-in link.')}),
+    h('p'),btn('Continue with Google','',()=>sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin}})));
+  app.appendChild(c)}
+
+const VIEWS={ad:adv,submit:submitPage,me:meP,top,admin,login};
+async function route(){
+  const [v,id]=location.hash.replace(/^#\/?/,'').split('/'),app=$('app');
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===(v==='ad'?'':v||'')));
+  $('adm').hidden=!(prof&&prof.is_admin);$('lg').textContent=me?'Sign out':'Sign in';
+  app.textContent='';note();
+  try{await (VIEWS[v]||home)(app,id)}catch(e){console.error(e);app.appendChild(h('p','mute','Something went wrong. Please refresh the page.'))}
+}
+async function setUser(u){me=u||null;prof=null;if(me){const {data}=await sb.from('profiles').select('*').eq('id',me.id).maybeSingle();prof=data}}
+$('lg').onclick=async()=>{if(me){await sb.auth.signOut()}else location.hash='#/login'};
+window.addEventListener('hashchange',()=>{scrollTo(0,0);route()});
+sb.auth.onAuthStateChange((ev,s)=>{setTimeout(async()=>{await setUser(s&&s.user);if(ev==='SIGNED_IN'&&location.hash.startsWith('#/login'))location.hash='#/';else route()},0)});
+(async()=>{const {data:{session}}=await sb.auth.getSession();await setUser(session&&session.user);route()})();
+</script>
+</body>
+</html>
